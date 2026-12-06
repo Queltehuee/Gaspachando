@@ -17,4 +17,6 @@ public class HelloController {
     private void onDespacho() {}
     @FXML
     private void onReingreso() {}
+    @FXML
+    private void onEntregado() {}
 }

@@ -9,7 +9,7 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 850, 550);
+        Scene scene = new Scene(fxmlLoader.load(), 860, 530);
         stage.setTitle("Gaspachando");
         stage.setScene(scene);
         stage.show();

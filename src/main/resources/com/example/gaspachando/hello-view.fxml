@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefHeight="514.0" prefWidth="862.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gaspachando.controller.HelloController">
+<VBox alignment="CENTER" prefHeight="519.0" prefWidth="862.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gaspachando.controller.HelloController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
@@ -40,24 +40,27 @@
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                           </rowConstraints>
                            <children>
-                              <Label text="Peso" />
-                              <TextField fx:id="txtPeso" GridPane.columnIndex="1" />
+                              <Label text="Peso" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtPeso" promptText="ej: 12.3" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                               <ComboBox fx:id="cbPaquete" prefHeight="31.0" prefWidth="226.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                               <Label text="Tamaño del paquete" GridPane.rowIndex="3" />
                               <ComboBox fx:id="cbEmpaquetado" prefHeight="18.0" prefWidth="352.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                               <Label text="Tipo de empaquetado" GridPane.rowIndex="4" />
                               <Label text="Cantidad de elementos" GridPane.rowIndex="2" />
-                              <TextField fx:id="cantElementos" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label text="Codigo" GridPane.rowIndex="1" />
+                              <TextField fx:id="cantElementos" promptText="ej: 8" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <TextField fx:id="txtCodigo" promptText="ej: RX2234" GridPane.columnIndex="1" />
                               <DatePicker GridPane.columnIndex="1" GridPane.rowIndex="5" />
                               <Label prefHeight="21.0" prefWidth="143.0" text="Facha de ingreso" GridPane.rowIndex="5" />
+                              <Label prefHeight="21.0" prefWidth="151.0" text="Ubicacion en bodega" GridPane.rowIndex="6" />
+                              <TextField promptText="ej: Pasillo A" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                              <Label text="Codigo" />
                            </children>
                         </GridPane>
-                        <Button fx:id="btnIngresar" layoutX="312.0" layoutY="335.0" mnemonicParsing="false" onAction="#onIngresar" prefHeight="27.0" prefWidth="162.0" text="Ingresar" />
-                        <Label fx:id="lblMensajePaquete" layoutX="15.0" layoutY="380.0" prefHeight="36.0" prefWidth="793.0" />
+                        <Button fx:id="btnIngresar" layoutX="312.0" layoutY="328.0" mnemonicParsing="false" onAction="#onIngresar" prefHeight="27.0" prefWidth="162.0" text="Ingresar" />
+                        <Label fx:id="lblMensajePaquete" layoutX="15.0" layoutY="369.0" prefHeight="36.0" prefWidth="793.0" />
                         <GridPane layoutX="411.0" layoutY="59.0" prefHeight="241.0" prefWidth="377.0">
                           <columnConstraints>
                             <ColumnConstraints hgrow="SOMETIMES" maxWidth="177.0" minWidth="10.0" prefWidth="126.0" />
@@ -73,23 +76,23 @@
                           </rowConstraints>
                            <children>
                               <Label text="Nombre" />
-                              <TextField fx:id="txtNombre" GridPane.columnIndex="1" />
+                              <TextField fx:id="txtNombre" promptText="ej: Tito" GridPane.columnIndex="1" />
                               <Label text="Apellido paterno" GridPane.rowIndex="1" />
                               <Label text="Apellido materno" GridPane.rowIndex="2" />
-                              <TextField fx:id="txtApPaterno" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <TextField fx:id="txtApMaterno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <TextField fx:id="txtRut" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                              <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <TextField fx:id="txtApPaterno" promptText="ej: Soto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtApMaterno" promptText="ej: Soto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <TextField fx:id="txtRut" promptText="ej: 17.423.677-9" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <TextField fx:id="txtDireccion" promptText="ej: Av.Pajaritos 1345" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                               <Label text="RUT" GridPane.rowIndex="3" />
                               <Label text="Dirección" GridPane.rowIndex="4" />
                               <Label text="Telefono" GridPane.rowIndex="5" />
-                              <TextField fx:id="txtTelefono" prefHeight="0.0" prefWidth="237.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <TextField fx:id="txtTelefono" prefHeight="0.0" prefWidth="237.0" promptText="ej: 9 34117633" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                            </children>
                         </GridPane>
                         <Label layoutX="117.0" layoutY="14.0" prefHeight="32.0" prefWidth="152.0" text="Datos del paquete" />
                         <Label layoutX="519.0" layoutY="17.0" prefHeight="26.0" prefWidth="162.0" text="Datos del destinatario" />
-                        <Separator layoutX="387.0" layoutY="65.0" orientation="VERTICAL" prefHeight="230.0" prefWidth="12.0" />
-                        <Separator layoutX="9.0" layoutY="306.0" prefHeight="17.0" prefWidth="804.0" />
+                        <Separator layoutX="387.0" layoutY="58.0" orientation="VERTICAL" prefHeight="250.0" prefWidth="12.0" />
+                        <Separator layoutX="9.0" layoutY="311.0" prefHeight="17.0" prefWidth="804.0" />
                         <Separator layoutX="5.0" layoutY="42.0" prefHeight="12.0" prefWidth="805.0" />
                      </children>
                   </AnchorPane>
@@ -97,37 +100,39 @@
             </Tab>
             <Tab text="Gestion Bodega">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="469.0" prefWidth="822.0">
                      <children>
                         <Label layoutX="9.0" layoutY="390.0" prefHeight="34.0" prefWidth="805.0" />
-                        <TableView layoutX="9.0" layoutY="14.0" prefHeight="224.0" prefWidth="804.0">
+                        <TableView layoutX="9.0" layoutY="28.0" prefHeight="172.0" prefWidth="804.0">
                           <columns>
-                            <TableColumn prefWidth="92.0" text="Codigo" />
-                              <TableColumn prefWidth="100.0" text="Tamaño paq." />
-                              <TableColumn prefWidth="92.0" text="Tipo emp." />
-                              <TableColumn prefWidth="96.0" text="Fecha entr." />
-                              <TableColumn prefWidth="121.0" text="Num. Paquetes" />
-                              <TableColumn prefWidth="89.0" text="Estado" />
-                              <TableColumn prefWidth="106.0" text="Cost. total" />
-                              <TableColumn prefWidth="107.0" text="Recargo" />
+                            <TableColumn prefWidth="74.0" text="Codigo" />
+                              <TableColumn prefWidth="54.0" text="Peso" />
+                              <TableColumn prefWidth="99.0" text="Tamaño paq." />
+                              <TableColumn text="Tipo emp." />
+                              <TableColumn prefWidth="85.0" text="F. Entrada" />
+                              <TableColumn prefWidth="82.0" text="F. Salida" />
+                              <TableColumn prefWidth="104.0" text="F. Reingreso" />
+                              <TableColumn prefWidth="79.0" text="Cost. total" />
+                              <TableColumn prefWidth="70.0" text="Estado" />
+                              <TableColumn prefWidth="76.0" text="Ubicacion" />
                           </columns>
                         </TableView>
-                        <GridPane layoutX="14.0" layoutY="250.0" prefHeight="146.0" prefWidth="199.0">
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="116.0" minWidth="0.0" prefWidth="0.0" />
-                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="236.0" minWidth="10.0" prefWidth="236.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints maxHeight="44.0" minHeight="10.0" prefHeight="37.0" vgrow="SOMETIMES" />
-                            <RowConstraints maxHeight="46.0" minHeight="10.0" prefHeight="38.0" vgrow="SOMETIMES" />
-                            <RowConstraints maxHeight="43.0" minHeight="10.0" prefHeight="41.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                          </rowConstraints>
-                           <children>
-                              <Button fx:id="btnDespacho" mnemonicParsing="false" onAction="#onDespacho" prefHeight="0.0" prefWidth="240.0" text="En despacho" GridPane.columnIndex="1" />
-                              <Button fx:id="btnReingreso" mnemonicParsing="false" onAction="#onReingreso" prefHeight="0.0" prefWidth="272.0" text="Reingreso" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                           </children>
-                        </GridPane>
+                        <TableView layoutX="9.0" layoutY="224.0" prefHeight="160.0" prefWidth="805.0">
+                          <columns>
+                            <TableColumn prefWidth="139.0" text="Rut" />
+                            <TableColumn prefWidth="237.0" text="Nombre Completo" />
+                              <TableColumn prefWidth="184.0" text="Direccion" />
+                              <TableColumn prefWidth="144.0" text="Telefono" />
+                              <TableColumn prefWidth="100.0" text="N° Paquetes" />
+                          </columns>
+                        </TableView>
+                        <Label fx:id="lblMensajeBodega" layoutX="412.0" layoutY="410.0" prefHeight="29.0" prefWidth="391.0" />
+                        <Label layoutX="10.0" layoutY="4.0" prefHeight="21.0" prefWidth="125.0" text="Datos del paquete" />
+                        <Label layoutX="8.0" layoutY="200.0" text="Datos del destinatario" />
+                        <Separator layoutX="8.0" layoutY="384.0" prefHeight="18.0" prefWidth="806.0" />
+                        <Button fx:id="btnEntregado" layoutX="144.0" layoutY="409.0" mnemonicParsing="false" onAction="#onEntregado" prefHeight="31.0" prefWidth="118.0" text="Entregado" />
+                        <Button fx:id="btnReingreso" layoutX="281.0" layoutY="409.0" mnemonicParsing="false" onAction="#onReingreso" prefHeight="31.0" prefWidth="113.0" text="Reingreso" />
+                        <Button fx:id="btnDespacho" layoutX="15.0" layoutY="409.0" mnemonicParsing="false" onAction="#onDespacho" prefHeight="31.0" prefWidth="116.0" text="En despacho" />
                      </children></AnchorPane>
               </content>
             </Tab>
