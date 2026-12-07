@@ -10,11 +10,12 @@ public class Caja {
     private String tipoEmpaquetado;
     private LocalDate fechaIngreso;
     private String ubicacion;
+    private Destinatario destinatario;
 
     public Caja() {
     }
 
-    public Caja(String codigo, double peso, int cantElementos, String tamañoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, String ubicacion) {
+    public Caja(String codigo, double peso, int cantElementos, String tamañoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, String ubicacion, Destinatario destinatario) {
         this.codigo = codigo;
         this.peso = peso;
         this.cantElementos = cantElementos;
@@ -22,6 +23,7 @@ public class Caja {
         this.tipoEmpaquetado = tipoEmpaquetado;
         this.fechaIngreso = fechaIngreso;
         this.ubicacion = ubicacion;
+        this.destinatario = destinatario;
     }
 
     public String getCodigo() {
@@ -78,6 +80,14 @@ public class Caja {
 
     public void setUbicacion(String ubicacion) {
         this.ubicacion = ubicacion;
+    }
+
+    public Destinatario getDestinatario() {
+        return destinatario;
+    }
+
+    public void setDestinatario(Destinatario destinatario) {
+        this.destinatario = destinatario;
     }
 }
 
