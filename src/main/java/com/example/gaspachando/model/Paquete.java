@@ -1,9 +1,8 @@
 package com.example.gaspachando.model;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 
-public class Caja {
+public class Paquete {
     private String codigo;
     private double peso;
     private int cantElementos;
@@ -17,10 +16,10 @@ public class Caja {
     private String ubicacion;
     private Destinatario destinatario;
 
-    public Caja() {
+    public Paquete() {
     }
 
-    public Caja(String codigo, double peso, int cantElementos, String tamanoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, LocalDate fechaSalida, LocalDate fechaReingreso, int costoTotal, String estado, String ubicacion, Destinatario destinatario) {
+    public Paquete(String codigo, double peso, int cantElementos, String tamanoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, LocalDate fechaSalida, LocalDate fechaReingreso, int costoTotal, String estado, String ubicacion, Destinatario destinatario) {
         this.codigo = codigo;
         this.peso = peso;
         this.cantElementos = cantElementos;

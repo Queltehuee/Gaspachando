@@ -1,12 +1,11 @@
 package com.example.gaspachando.controller;
-import com.example.gaspachando.model.Caja;
+import com.example.gaspachando.model.Paquete;
 import com.example.gaspachando.model.Destinatario;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class HelloController {
 
@@ -24,17 +23,17 @@ public class HelloController {
     @FXML private TextField txtDireccion;
     @FXML private TextField txtTelefono;
 
-    @FXML private TableView<Caja> tablaPaquete;
-    @FXML private TableColumn<Caja,String> colCodigo;
-    @FXML private TableColumn<Caja,Double> colPeso;
-    @FXML private TableColumn<Caja,String> colTamanoP;
-    @FXML private TableColumn<Caja,String> colTipoE;
-    @FXML private TableColumn<Caja, LocalDate> colFechaE;
-    @FXML private TableColumn<Caja, LocalDate> colFechaS;
-    @FXML private TableColumn<Caja, LocalDate> colFechaR;
-    @FXML private TableColumn<Caja,Integer> colCostoT;
-    @FXML private TableColumn<Caja,String> colEstado;
-    @FXML private TableColumn<Caja,String> colUbicacion;
+    @FXML private TableView<Paquete> tablaPaquete;
+    @FXML private TableColumn<Paquete,String> colCodigo;
+    @FXML private TableColumn<Paquete,Double> colPeso;
+    @FXML private TableColumn<Paquete,String> colTamanoP;
+    @FXML private TableColumn<Paquete,String> colTipoE;
+    @FXML private TableColumn<Paquete, LocalDate> colFechaE;
+    @FXML private TableColumn<Paquete, LocalDate> colFechaS;
+    @FXML private TableColumn<Paquete, LocalDate> colFechaR;
+    @FXML private TableColumn<Paquete,Integer> colCostoT;
+    @FXML private TableColumn<Paquete,String> colEstado;
+    @FXML private TableColumn<Paquete,String> colUbicacion;
 
     @FXML private TableView<Destinatario> tablaDestinatario;
     @FXML private TableColumn<Destinatario,String> colRut;
