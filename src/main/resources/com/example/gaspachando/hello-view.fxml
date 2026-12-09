@@ -52,10 +52,10 @@
                               <Label text="Cantidad de elementos" GridPane.rowIndex="2" />
                               <TextField fx:id="cantElementos" promptText="ej: 8" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                               <TextField fx:id="txtCodigo" promptText="ej: RX2234" GridPane.columnIndex="1" />
-                              <DatePicker GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <DatePicker fx:id="dateFecha" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                               <Label prefHeight="21.0" prefWidth="143.0" text="Facha de ingreso" GridPane.rowIndex="5" />
                               <Label prefHeight="21.0" prefWidth="151.0" text="Ubicacion en bodega" GridPane.rowIndex="6" />
-                              <TextField promptText="ej: Pasillo A" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                              <TextField fx:id="txtUbicacion" promptText="ej: Pasillo A" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                               <Label text="Codigo" />
                            </children>
                         </GridPane>
@@ -81,7 +81,7 @@
                               <Label text="Apellido materno" GridPane.rowIndex="2" />
                               <TextField fx:id="txtApPaterno" promptText="ej: Soto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                               <TextField fx:id="txtApMaterno" promptText="ej: Soto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <TextField fx:id="txtRut" promptText="ej: 17.423.677-9" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <TextField fx:id="txtRut" promptText="ej: 17423677-9" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                               <TextField fx:id="txtDireccion" promptText="ej: Av.Pajaritos 1345" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                               <Label text="RUT" GridPane.rowIndex="3" />
                               <Label text="Dirección" GridPane.rowIndex="4" />
@@ -103,27 +103,13 @@
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="469.0" prefWidth="822.0">
                      <children>
                         <Label layoutX="9.0" layoutY="390.0" prefHeight="34.0" prefWidth="805.0" />
-                        <TableView layoutX="9.0" layoutY="28.0" prefHeight="172.0" prefWidth="804.0">
+                        <TableView fx:id="tablaDestinatario" layoutX="9.0" layoutY="224.0" prefHeight="160.0" prefWidth="805.0">
                           <columns>
-                            <TableColumn prefWidth="74.0" text="Codigo" />
-                              <TableColumn prefWidth="54.0" text="Peso" />
-                              <TableColumn prefWidth="99.0" text="Tamaño paq." />
-                              <TableColumn text="Tipo emp." />
-                              <TableColumn prefWidth="85.0" text="F. Entrada" />
-                              <TableColumn prefWidth="82.0" text="F. Salida" />
-                              <TableColumn prefWidth="104.0" text="F. Reingreso" />
-                              <TableColumn prefWidth="79.0" text="Cost. total" />
-                              <TableColumn prefWidth="70.0" text="Estado" />
-                              <TableColumn prefWidth="76.0" text="Ubicacion" />
-                          </columns>
-                        </TableView>
-                        <TableView layoutX="9.0" layoutY="224.0" prefHeight="160.0" prefWidth="805.0">
-                          <columns>
-                            <TableColumn prefWidth="139.0" text="Rut" />
-                            <TableColumn prefWidth="237.0" text="Nombre Completo" />
-                              <TableColumn prefWidth="184.0" text="Direccion" />
-                              <TableColumn prefWidth="144.0" text="Telefono" />
-                              <TableColumn prefWidth="100.0" text="N° Paquetes" />
+                            <TableColumn fx:id="colRut" prefWidth="139.0" text="Rut" />
+                            <TableColumn fx:id="colNombreCom" prefWidth="237.0" text="Nombre Completo" />
+                              <TableColumn fx:id="colDireccion" prefWidth="184.0" text="Direccion" />
+                              <TableColumn fx:id="colTelefono" prefWidth="144.0" text="Telefono" />
+                              <TableColumn fx:id="colNumeroP" prefWidth="100.0" text="N° Paquetes" />
                           </columns>
                         </TableView>
                         <Label fx:id="lblMensajeBodega" layoutX="412.0" layoutY="410.0" prefHeight="29.0" prefWidth="391.0" />
@@ -133,6 +119,20 @@
                         <Button fx:id="btnEntregado" layoutX="144.0" layoutY="409.0" mnemonicParsing="false" onAction="#onEntregado" prefHeight="31.0" prefWidth="118.0" text="Entregado" />
                         <Button fx:id="btnReingreso" layoutX="281.0" layoutY="409.0" mnemonicParsing="false" onAction="#onReingreso" prefHeight="31.0" prefWidth="113.0" text="Reingreso" />
                         <Button fx:id="btnDespacho" layoutX="15.0" layoutY="409.0" mnemonicParsing="false" onAction="#onDespacho" prefHeight="31.0" prefWidth="116.0" text="En despacho" />
+                        <TableView fx:id="tablaPaquete" layoutX="9.0" layoutY="28.0" prefHeight="172.0" prefWidth="804.0">
+                          <columns>
+                            <TableColumn fx:id="colCodigo" prefWidth="74.0" text="Codigo" />
+                              <TableColumn fx:id="colPeso" prefWidth="54.0" text="Peso" />
+                              <TableColumn fx:id="colTamanoP" prefWidth="99.0" text="Tamaño paq." />
+                              <TableColumn fx:id="colTipoE" text="Tipo emp." />
+                              <TableColumn fx:id="colFechaE" prefWidth="85.0" text="F. Entrada" />
+                              <TableColumn fx:id="colFechaS" prefWidth="82.0" text="F. Salida" />
+                              <TableColumn fx:id="colFechaR" prefWidth="104.0" text="F. Reingreso" />
+                              <TableColumn fx:id="colCostoT" prefWidth="79.0" text="Cost. total" />
+                              <TableColumn fx:id="colEstado" prefWidth="70.0" text="Estado" />
+                              <TableColumn fx:id="colUbicacion" prefWidth="76.0" text="Ubicacion" />
+                          </columns>
+                        </TableView>
                      </children></AnchorPane>
               </content>
             </Tab>

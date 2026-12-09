@@ -4,21 +4,22 @@ public class Destinatario {
     private String nombre;
     private String apPaterno;
     private String apMaterno;
-    private int rut;
+    private String rut;
     private String direccion;
-    private int telefono;
+    private String telefono;
+    private int numeroPaquetes;
 
     public Destinatario() {
     }
 
-
-    public Destinatario(String nombre, String apPaterno, String apMaterno, int rut, String direccion, int telefono) {
+    public Destinatario(String nombre, String apPaterno, String apMaterno, String rut, String direccion, String telefono, int numeroPaquetes) {
         this.nombre = nombre;
         this.apPaterno = apPaterno;
         this.apMaterno = apMaterno;
         this.rut = rut;
         this.direccion = direccion;
         this.telefono = telefono;
+        this.numeroPaquetes = numeroPaquetes;
     }
 
     public String getNombre() {
@@ -26,6 +27,9 @@ public class Destinatario {
     }
 
     public void setNombre(String nombre) {
+        if(nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        }
         this.nombre = nombre;
     }
 
@@ -34,6 +38,9 @@ public class Destinatario {
     }
 
     public void setApPaterno(String apPaterno) {
+        if(apPaterno == null || apPaterno.isBlank()){
+            throw new IllegalArgumentException("El Apellido no puede estar vacio");
+        }
         this.apPaterno = apPaterno;
     }
 
@@ -42,14 +49,20 @@ public class Destinatario {
     }
 
     public void setApMaterno(String apMaterno) {
+        if(apMaterno == null || apMaterno.isBlank()){
+            throw new IllegalArgumentException("El Apellido no puede estar vacio");
+        }
         this.apMaterno = apMaterno;
     }
 
-    public int getRut() {
+    public String getRut() {
         return rut;
     }
 
-    public void setRut(int rut) {
+    public void setRut(String rut) {
+        if(rut == null || rut.isBlank()){
+            throw new IllegalArgumentException("El Rut no puede estar vacio");
+        }
         this.rut = rut;
     }
 
@@ -58,14 +71,34 @@ public class Destinatario {
     }
 
     public void setDireccion(String direccion) {
+        if(direccion == null || direccion.isBlank()){
+            throw new IllegalArgumentException("La direccion no puede estar vacia");
+        }
         this.direccion = direccion;
     }
 
-    public int getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(int telefono) {
+    public void setTelefono(String telefono) {
+        if(telefono == null || telefono.isBlank()){
+            throw new IllegalArgumentException("El telefono no puede estar vacio");
+        }
         this.telefono = telefono;
     }
+
+    public int getNumeroPaquetes() {
+        return numeroPaquetes;
+    }
+
+    public void setNumeroPaquetes(int numeroPaquetes) {
+        this.numeroPaquetes = numeroPaquetes;
+    }
+
+    public String getNombreCompleto(){
+        return nombre + " " + apPaterno + " " + apMaterno;
+    }
+
+
 }
