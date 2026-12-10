@@ -27,7 +27,7 @@ public abstract class Paquete implements ControlDeEstado{
         setCantElementos(cantElementos);
         setTamanoPaquete(tamanoPaquete);
         this.tipoEmpaquetado = tipoEmpaquetado;
-        this.fechaIngreso = fechaIngreso;
+        setFechaIngreso(fechaIngreso);
         this.fechaSalida = fechaSalida;
         this.fechaReingreso = fechaReingreso;
         this.estado = "Almacenado";
@@ -92,6 +92,9 @@ public abstract class Paquete implements ControlDeEstado{
     }
 
     public void setFechaIngreso(LocalDate fechaIngreso) {
+        if (fechaIngreso == null) {
+            throw new IllegalArgumentException("Debe seleccionar una fecha de ingreso");
+        }
         this.fechaIngreso = fechaIngreso;
     }
 

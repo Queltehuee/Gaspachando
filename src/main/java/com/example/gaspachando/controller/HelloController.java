@@ -1,7 +1,7 @@
 package com.example.gaspachando.controller;
-import com.example.gaspachando.model.Paquete;
-import com.example.gaspachando.model.Destinatario;
+import com.example.gaspachando.model.*;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -22,6 +22,8 @@ public class HelloController {
     @FXML private TextField txtRut;
     @FXML private TextField txtDireccion;
     @FXML private TextField txtTelefono;
+    @FXML private Label lblMensajePaquete;
+    @FXML private Label lblMensajeBodega;
 
     @FXML private TableView<Paquete> tablaPaquete;
     @FXML private TableColumn<Paquete,String> colCodigo;
@@ -41,6 +43,9 @@ public class HelloController {
     @FXML private TableColumn<Destinatario,String> colDireccion;
     @FXML private TableColumn<Destinatario,String> colTelefono;
     @FXML private TableColumn<Destinatario,Integer> colNumeroP;
+    @FXML private ObservableList<Paquete> listaPaquetes = FXCollections.observableArrayList();
+    @FXML private ObservableList<Destinatario> listaDestinatarios = FXCollections.observableArrayList();
+
 
     @FXML
     private void initialize() {
@@ -62,11 +67,104 @@ public class HelloController {
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colNumeroP.setCellValueFactory(new PropertyValueFactory<>("numeroPaquetes"));
+
+        tablaPaquete.setItems(listaPaquetes);
+        tablaDestinatario.setItems(listaDestinatarios);
     }
 
     @FXML
     private void onIngresar() {
+        try {
+            String codigo = txtCodigo.getText();
+            double peso = Double.parseDouble(txtPeso.getText());
+            int cantidadElementos = Integer.parseInt(cantElementos.getText());
+            String ubicacion =  txtUbicacion.getText();
+            LocalDate fechaIngreso = dateFecha.getValue();
+            String tamano = cbPaquete.getValue();
+            String empaquetado = cbEmpaquetado.getValue();
+            String nombre =  txtNombre.getText();
+            String apellidoPaterno = txtApPaterno.getText();
+            String apellidoMaterno = txtApMaterno.getText();
+            String rut =  txtRut.getText();
+            String direccion =  txtDireccion.getText();
+            String telefono =  txtTelefono.getText();
 
+            Destinatario destinatario = null;
+            for (Destinatario d : listaDestinatarios)
+            {
+                if (d.getRut().equalsIgnoreCase(rut))
+                {
+                    if (!d.getNombre().equalsIgnoreCase(nombre)
+                            || !d.getApPaterno().equalsIgnoreCase(apellidoPaterno)
+                            || !d.getApMaterno().equalsIgnoreCase(apellidoMaterno))
+                    {
+                        throw new IllegalArgumentException("El rut ya está registrado con otro nombre o apellidos");
+                    }
+                    destinatario = d;
+                }
+            }
+            if (destinatario == null)
+            {
+                destinatario = new Destinatario(nombre, apellidoPaterno, apellidoMaterno, rut, direccion, telefono, 0);
+            }
+
+            for(Paquete p : listaPaquetes)
+            {
+                if(p.getCodigo().equalsIgnoreCase(codigo))
+                {
+                    throw new IllegalArgumentException("El codigo ingresado ya existe");
+                }
+            }
+
+
+            Paquete paquete;
+            if ("Estandar".equals(empaquetado))
+            {
+                paquete = new PaqueteEstandar(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
+            }
+            else if ("Fragil".equals(empaquetado))
+            {
+                paquete = new PaqueteFragil(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
+            }
+            else if ("Quimico".equals(empaquetado))
+            {
+                paquete = new PaqueteQuimico(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
+            }
+            else
+            {
+                throw new IllegalArgumentException("Debe seleccionar un tipo de empaquetado");
+            }
+            destinatario.sumarPaquete();
+            listaPaquetes.add(paquete);
+            if(!listaDestinatarios.contains(destinatario))
+            {
+                listaDestinatarios.add(destinatario);
+            }
+
+            tablaDestinatario.refresh();
+            lblMensajePaquete.setText("Paquete ingresado correctamente");
+
+            txtCodigo.setText("");
+            txtPeso.setText("");
+            cantElementos.setText("");
+            txtUbicacion.setText("");
+            txtNombre.setText("");
+            txtApPaterno.setText("");
+            txtApMaterno.setText("");
+            txtRut.setText("");
+            txtDireccion.setText("");
+            txtTelefono.setText("");
+            cbPaquete.setValue(null);
+            cbEmpaquetado.setValue(null);
+            dateFecha.setValue(null);
+
+        }
+        catch (NumberFormatException e) {
+            lblMensajePaquete.setText("El peso y la cantidad de elementos deben ser números");
+        }
+        catch (IllegalArgumentException e) {
+            lblMensajePaquete.setText(e.getMessage());
+        }
     }
     @FXML
     private void onDespacho() {}

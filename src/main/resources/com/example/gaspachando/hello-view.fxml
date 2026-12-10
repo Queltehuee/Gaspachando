@@ -26,7 +26,7 @@
         <tabs>
           <Tab text="Datos Generales">
                <content>
-                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                  <AnchorPane prefHeight="414.0" prefWidth="822.0">
                      <children>
                         <GridPane layoutX="14.0" layoutY="55.0" prefHeight="256.0" prefWidth="369.0">
                           <columnConstraints>
@@ -59,8 +59,8 @@
                               <Label text="Codigo" />
                            </children>
                         </GridPane>
-                        <Button fx:id="btnIngresar" layoutX="312.0" layoutY="339.0" mnemonicParsing="false" onAction="#onIngresar" prefHeight="27.0" prefWidth="162.0" text="Ingresar" />
-                        <Label fx:id="lblMensajePaquete" layoutX="15.0" layoutY="383.0" prefHeight="36.0" prefWidth="793.0" />
+                        <Button fx:id="btnIngresar" layoutX="312.0" layoutY="338.0" mnemonicParsing="false" onAction="#onIngresar" prefHeight="27.0" prefWidth="162.0" text="Ingresar" />
+                        <Label fx:id="lblMensajePaquete" layoutX="18.0" layoutY="393.0" prefHeight="36.0" prefWidth="589.0" />
                         <GridPane layoutX="411.0" layoutY="59.0" prefHeight="241.0" prefWidth="377.0">
                           <columnConstraints>
                             <ColumnConstraints hgrow="SOMETIMES" maxWidth="177.0" minWidth="10.0" prefWidth="126.0" />

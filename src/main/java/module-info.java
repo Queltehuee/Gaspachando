@@ -3,7 +3,7 @@ module com.example.gaspachando {
     requires javafx.fxml;
     requires java.desktop;
 
-
     opens com.example.gaspachando.controller to javafx.fxml;
+    opens com.example.gaspachando.model to javafx.base;
     exports com.example.gaspachando;
 }
