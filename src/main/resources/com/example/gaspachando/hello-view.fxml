@@ -102,7 +102,6 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="469.0" prefWidth="822.0">
                      <children>
-                        <Label layoutX="9.0" layoutY="390.0" prefHeight="34.0" prefWidth="805.0" />
                         <TableView fx:id="tablaDestinatario" layoutX="9.0" layoutY="224.0" prefHeight="160.0" prefWidth="805.0">
                           <columns>
                             <TableColumn fx:id="colRut" prefWidth="139.0" text="Rut" />
@@ -123,13 +122,13 @@
                           <columns>
                             <TableColumn fx:id="colCodigo" prefWidth="74.0" text="Codigo" />
                               <TableColumn fx:id="colPeso" prefWidth="54.0" text="Peso" />
-                              <TableColumn fx:id="colTamanoP" prefWidth="99.0" text="Tamaño paq." />
-                              <TableColumn fx:id="colTipoE" text="Tipo emp." />
+                              <TableColumn fx:id="colTamanoP" prefWidth="78.0" text="Tamaño paq." />
+                              <TableColumn fx:id="colTipoE" prefWidth="81.0" text="Tipo emp." />
                               <TableColumn fx:id="colFechaE" prefWidth="85.0" text="F. Entrada" />
-                              <TableColumn fx:id="colFechaS" prefWidth="82.0" text="F. Salida" />
-                              <TableColumn fx:id="colFechaR" prefWidth="104.0" text="F. Reingreso" />
-                              <TableColumn fx:id="colCostoT" prefWidth="79.0" text="Cost. total" />
-                              <TableColumn fx:id="colEstado" prefWidth="70.0" text="Estado" />
+                              <TableColumn fx:id="colFechaS" prefWidth="92.0" text="F. Salida" />
+                              <TableColumn fx:id="colFechaR" prefWidth="96.0" text="F. Reingreso" />
+                              <TableColumn fx:id="colCostoT" prefWidth="81.0" text="Cost. total" />
+                              <TableColumn fx:id="colEstado" prefWidth="86.0" text="Estado" />
                               <TableColumn fx:id="colUbicacion" prefWidth="76.0" text="Ubicacion" />
                           </columns>
                         </TableView>

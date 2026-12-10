@@ -166,10 +166,60 @@ public class HelloController {
             lblMensajePaquete.setText(e.getMessage());
         }
     }
+
     @FXML
-    private void onDespacho() {}
+    private void onDespacho() {
+        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
+        if(paquete == null)
+        {
+            lblMensajeBodega.setText("Debe seleccionar un paquete para despachar");
+            return;
+        }
+        if(!paquete.enBodega())
+        {
+            lblMensajeBodega.setText("El paquete solo se puede despachar si esta almacenado");
+            return;
+        }
+        paquete.salida();
+        lblMensajeBodega.setText("Paquete despachado correctamente");
+        tablaPaquete.refresh();
+    }
+
     @FXML
-    private void onReingreso() {}
+    private void onEntregado() {
+        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
+        if(paquete == null)
+        {
+            lblMensajeBodega.setText("Debe seleccionar un paquete para ser entregado");
+            return;
+        }
+        if(!paquete.getEstado().equalsIgnoreCase("En despacho"))
+        {
+            lblMensajeBodega.setText("El paquete solo se puede entregar si esta en despacho");
+            return;
+        }
+        paquete.entregado();
+        paquete.getDestinatario().paqueteEntregado();
+        lblMensajeBodega.setText("Paquete entregado correctamente");
+        tablaPaquete.refresh();
+        tablaDestinatario.refresh();
+    }
+
     @FXML
-    private void onEntregado() {}
+    private void onReingreso() {
+        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
+        if(paquete == null)
+        {
+            lblMensajeBodega.setText("Debe seleccionar un paquete para reingresar");
+            return;
+        }
+        if(!paquete.getEstado().equalsIgnoreCase("En despacho"))
+        {
+            lblMensajeBodega.setText("El paquete debe haber sido despachado para reingresar");
+            return;
+        }
+        paquete.reIngreso();
+        lblMensajeBodega.setText("Paquete reingresado correctamente");
+        tablaPaquete.refresh();
+    }
 }

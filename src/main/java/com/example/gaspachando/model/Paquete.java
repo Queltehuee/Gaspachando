@@ -142,7 +142,7 @@ public abstract class Paquete implements ControlDeEstado{
     }
 
     public int getCostoTotal() {
-        return calcularCosto();
+        return calcularCosto() + recargo();
     }
 
     public abstract int calcularCosto();
