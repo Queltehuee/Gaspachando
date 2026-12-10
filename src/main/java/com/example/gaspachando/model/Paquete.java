@@ -2,7 +2,10 @@ package com.example.gaspachando.model;
 
 import java.time.LocalDate;
 
-public class Paquete {
+public abstract class Paquete implements ControlDeEstado{
+
+    private static final int COSTO_BASE = 10000;
+
     private String codigo;
     private double peso;
     private int cantElementos;
@@ -11,7 +14,6 @@ public class Paquete {
     private LocalDate fechaIngreso;
     private LocalDate fechaSalida;
     private LocalDate fechaReingreso;
-    private int costoTotal;
     private String estado;
     private String ubicacion;
     private Destinatario destinatario;
@@ -19,18 +21,17 @@ public class Paquete {
     public Paquete() {
     }
 
-    public Paquete(String codigo, double peso, int cantElementos, String tamanoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, LocalDate fechaSalida, LocalDate fechaReingreso, int costoTotal, String estado, String ubicacion, Destinatario destinatario) {
-        this.codigo = codigo;
-        this.peso = peso;
-        this.cantElementos = cantElementos;
-        this.tamanoPaquete = tamanoPaquete;
+    public Paquete(String codigo, double peso, int cantElementos, String tamanoPaquete, String tipoEmpaquetado, LocalDate fechaIngreso, LocalDate fechaSalida, LocalDate fechaReingreso, String ubicacion, Destinatario destinatario) {
+        setCodigo(codigo);
+        setPeso(peso);
+        setCantElementos(cantElementos);
+        setTamanoPaquete(tamanoPaquete);
         this.tipoEmpaquetado = tipoEmpaquetado;
-        this.fechaIngreso = fechaIngreso;
+        setFechaIngreso(fechaIngreso);
         this.fechaSalida = fechaSalida;
         this.fechaReingreso = fechaReingreso;
-        this.costoTotal = costoTotal;
-        this.estado = estado;
-        this.ubicacion = ubicacion;
+        this.estado = "Almacenado";
+        setUbicacion(ubicacion);
         this.destinatario = destinatario;
     }
 
@@ -39,10 +40,10 @@ public class Paquete {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("El codigo no puede estar vacio");
+        if (codigo == null || !codigo.matches("[A-Za-z]{2}[0-9]{4}")) {
+            throw new IllegalArgumentException("El codigo debe tener 2 letras y 4 digitos");
         }
-        this.codigo = codigo;
+        this.codigo = codigo.toUpperCase();
     }
 
     public double getPeso() {
@@ -50,8 +51,8 @@ public class Paquete {
     }
 
     public void setPeso(double peso) {
-        if (peso <= 0){
-            throw new IllegalArgumentException("El peso no puede ser menor o igual a cero");
+        if (peso < 1 || peso > 100){
+            throw new IllegalArgumentException("Peso tiene que estar entre 1 y 100 kg");
         }
         this.peso = peso;
     }
@@ -72,6 +73,9 @@ public class Paquete {
     }
 
     public void setTamanoPaquete(String tamanoPaquete) {
+        if(tamanoPaquete == null || tamanoPaquete.isBlank()){
+            throw new IllegalArgumentException("Tamaño de paquete no puede estar vacio");
+        }
         this.tamanoPaquete = tamanoPaquete;
     }
 
@@ -88,6 +92,9 @@ public class Paquete {
     }
 
     public void setFechaIngreso(LocalDate fechaIngreso) {
+        if (fechaIngreso == null) {
+            throw new IllegalArgumentException("Debe seleccionar una fecha de ingreso");
+        }
         this.fechaIngreso = fechaIngreso;
     }
 
@@ -105,14 +112,6 @@ public class Paquete {
 
     public void setFechaReingreso(LocalDate fechaReingreso) {
         this.fechaReingreso = fechaReingreso;
-    }
-
-    public int getCostoTotal() {
-        return costoTotal;
-    }
-
-    public void setCostoTotal(int costoTotal) {
-        this.costoTotal = costoTotal;
     }
 
     public String getEstado() {
@@ -140,6 +139,82 @@ public class Paquete {
 
     public void setDestinatario(Destinatario destinatario) {
         this.destinatario = destinatario;
+    }
+
+    public int getCostoTotal() {
+        return calcularCosto() + recargo();
+    }
+
+    public abstract int calcularCosto();
+
+    public int recargo()
+    {
+        if(fechaReingreso == null)
+        {
+            return 0;
+        }
+        int dias = (int) (LocalDate.now().toEpochDay() - fechaReingreso.toEpochDay());
+        return 20000 + 5000 * dias;
+    }
+
+    protected int calcularCostoTamano(){
+        if(tamanoPaquete.equals("Chico"))
+        {
+            return COSTO_BASE;
+        }
+        else if(tamanoPaquete.equals("Mediano"))
+        {
+            return (int) (COSTO_BASE * 1.25);
+        }
+        else if(tamanoPaquete.equals("Grande")) {
+            return (int) (COSTO_BASE * 1.5);
+        }
+        else
+        {
+            throw new IllegalArgumentException("Tamaño de paquete no valido");
+        }
+    }
+
+    protected int calcularCostoPeso(){
+        int costoTamano = calcularCostoTamano();
+
+        if(peso <= 5)
+        {
+            return (int) (costoTamano * 1.15);
+        }
+        else if(peso <= 35)
+        {
+            return (int) (costoTamano * 1.25);
+        } else if (peso <= 100)
+        {
+            return (int) (costoTamano * 1.5);
+        }
+        else
+        {
+            throw new IllegalArgumentException("Peso no valido");
+        }
+    }
+
+    @Override
+    public boolean enBodega() {
+        return "Almacenado".equals(getEstado());
+    }
+
+    @Override
+    public void salida() {
+        setEstado("En despacho");
+        setFechaSalida(LocalDate.now());
+    }
+
+    @Override
+    public void reIngreso() {
+        setEstado("Almacenado");
+        setFechaReingreso(LocalDate.now());
+    }
+
+    @Override
+    public void entregado() {
+        setEstado("Entregado");
     }
 }
 

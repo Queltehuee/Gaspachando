@@ -1,0 +1,18 @@
+package com.example.gaspachando.model;
+
+import java.time.LocalDate;
+
+public class PaqueteQuimico extends Paquete {
+
+    public PaqueteQuimico() {
+    }
+
+    public PaqueteQuimico(String codigo, double peso, int cantElementos, String tamanoPaquete, LocalDate fechaIngreso, LocalDate fechaSalida, LocalDate fechaReingreso, String ubicacion, Destinatario destinatario) {
+        super(codigo, peso, cantElementos, tamanoPaquete, "Quimico", fechaIngreso, fechaSalida, fechaReingreso, ubicacion, destinatario);
+    }
+
+    @Override
+    public int calcularCosto() {
+        return (int) (calcularCostoPeso() * 1.5);
+    }
+}
