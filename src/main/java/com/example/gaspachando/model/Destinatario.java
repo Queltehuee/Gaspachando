@@ -13,12 +13,12 @@ public class Destinatario {
     }
 
     public Destinatario(String nombre, String apPaterno, String apMaterno, String rut, String direccion, String telefono, int numeroPaquetes) {
-        this.nombre = nombre;
-        this.apPaterno = apPaterno;
-        this.apMaterno = apMaterno;
-        this.rut = rut;
-        this.direccion = direccion;
-        this.telefono = telefono;
+        setNombre(nombre);
+        setApPaterno(apPaterno);
+        setApMaterno(apMaterno);
+        setRut(rut);
+        setDireccion(direccion);
+        setTelefono(telefono);
         this.numeroPaquetes = numeroPaquetes;
     }
 
@@ -60,10 +60,10 @@ public class Destinatario {
     }
 
     public void setRut(String rut) {
-        if(rut == null || rut.isBlank()){
-            throw new IllegalArgumentException("El Rut no puede estar vacio");
+        if (rut == null || !rut.matches("[0-9]{7,8}-[0-9Kk]")) {
+            throw new IllegalArgumentException("El rut no debe estar vacio");
         }
-        this.rut = rut;
+        this.rut = rut.toUpperCase();
     }
 
     public String getDireccion() {
@@ -82,10 +82,10 @@ public class Destinatario {
     }
 
     public void setTelefono(String telefono) {
-        if(telefono == null || telefono.isBlank()){
-            throw new IllegalArgumentException("El telefono no puede estar vacio");
+        if (telefono == null || !telefono.matches("[0-9]{9}")) {
+            throw new IllegalArgumentException("El numero telefono debe tener 9 numeros y no puede estar vacio");
         }
-        this.telefono = telefono;
+        this.telefono = telefono.toUpperCase();
     }
 
     public int getNumeroPaquetes() {
@@ -99,6 +99,24 @@ public class Destinatario {
     public String getNombreCompleto(){
         return nombre + " " + apPaterno + " " + apMaterno;
     }
+
+    public void sumarPaquete()
+    {
+        if(numeroPaquetes >= 6)
+        {
+            throw new IllegalArgumentException("El destinatario ya tiene 6 paquetes en bodega");
+        }
+        numeroPaquetes++;
+    }
+
+    public void paqueteEntregado()
+    {
+        if(numeroPaquetes > 0)
+        {
+            numeroPaquetes--;
+        }
+    }
+
 
 
 }
