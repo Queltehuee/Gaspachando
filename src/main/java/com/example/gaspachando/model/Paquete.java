@@ -2,7 +2,7 @@ package com.example.gaspachando.model;
 
 import java.time.LocalDate;
 
-public abstract class Paquete implements ControlDeEstado{
+public abstract class Paquete {
 
     private static final int COSTO_BASE = 10000;
 
@@ -195,26 +195,31 @@ public abstract class Paquete implements ControlDeEstado{
         }
     }
 
-    @Override
     public boolean enBodega() {
         return "Almacenado".equals(getEstado());
     }
 
-    @Override
     public void salida() {
         setEstado("En despacho");
         setFechaSalida(LocalDate.now());
     }
 
-    @Override
     public void reIngreso() {
         setEstado("Almacenado");
         setFechaReingreso(LocalDate.now());
     }
 
-    @Override
     public void entregado() {
         setEstado("Entregado");
+    }
+
+    public Paquete(String codigo, double peso, int cantElementos, String tamanoPaquete,
+                   String tipoEmpaquetado, LocalDate fechaIngreso, LocalDate fechaSalida,
+                   LocalDate fechaReingreso, int costoTotal, String estado,
+                   String ubicacion, Destinatario destinatario) {
+        this(codigo, peso, cantElementos, tamanoPaquete, tipoEmpaquetado,
+                fechaIngreso, fechaSalida, fechaReingreso, ubicacion, destinatario);
+        this.estado = estado;
     }
 }
 

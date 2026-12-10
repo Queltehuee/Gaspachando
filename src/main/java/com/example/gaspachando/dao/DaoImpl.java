@@ -1,5 +1,6 @@
 package com.example.gaspachando.dao;
 
+import com.example.gaspachando.conexion.ConexionBD;
 import com.example.gaspachando.model.*;
 
 import java.sql.*;

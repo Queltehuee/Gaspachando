@@ -117,4 +117,8 @@ public class Destinatario {
         }
     }
 
+    public Destinatario(String rut, String nombre, String apPaterno, String apMaterno, String direccion, String telefono) {
+        this(rut, nombre, apPaterno, apMaterno, direccion, telefono, 0);
+    }
+
 }
