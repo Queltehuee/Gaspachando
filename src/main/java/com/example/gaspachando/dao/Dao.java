@@ -6,14 +6,7 @@ import com.example.gaspachando.model.Paquete;
 import java.sql.SQLException;
 import java.util.List;
 
-/**
- * Contrato de acceso a datos del proyecto Gaspachando.
- * La implementacion es {@link DaoImpl}.
- */
 public interface Dao {
-
-    // ---------- DESTINATARIO ----------
-    void insertarDestinatario(Destinatario destinatario) throws SQLException;
 
     void actualizarDestinatario(Destinatario destinatario) throws SQLException;
 
@@ -21,10 +14,8 @@ public interface Dao {
 
     List<Destinatario> listarDestinatarios() throws SQLException;
 
-    // ---------- PAQUETE ----------
     void insertarPaquete(Paquete paquete) throws SQLException;
 
-    /** Actualiza estado, ubicacion y fechas de salida/reingreso del paquete. */
     void actualizarPaquete(Paquete paquete) throws SQLException;
 
     Paquete buscarPaquetePorCodigo(String codigo) throws SQLException;
