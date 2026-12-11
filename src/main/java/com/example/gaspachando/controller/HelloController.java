@@ -1,18 +1,13 @@
 package com.example.gaspachando.controller;
-import com.example.gaspachando.dao.Dao;
-import com.example.gaspachando.dao.DaoImpl;
 import com.example.gaspachando.model.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class HelloController {
-
-    private final Dao dao = new DaoImpl();
 
     @FXML private TextField txtCodigo;
     @FXML private TextField txtPeso;
@@ -75,27 +70,6 @@ public class HelloController {
 
         tablaPaquete.setItems(listaPaquetes);
         tablaDestinatario.setItems(listaDestinatarios);
-
-        cargarDesdeBD();
-    }
-
-    // Carga los datos guardados en la base de datos al abrir la aplicacion
-    private void cargarDesdeBD() {
-        try {
-            listaDestinatarios.setAll(dao.listarDestinatarios());
-            listaPaquetes.setAll(dao.listarPaquetes());
-            // Cada paquete debe compartir el mismo objeto Destinatario que la tabla de destinatarios
-            for (Paquete p : listaPaquetes) {
-                for (Destinatario d : listaDestinatarios) {
-                    if (d.getRut().equalsIgnoreCase(p.getDestinatario().getRut())) {
-                        p.setDestinatario(d);
-                        break;
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            lblMensajePaquete.setText("No se pudo cargar la base de datos: " + e.getMessage());
-        }
     }
 
     @FXML
@@ -161,33 +135,8 @@ public class HelloController {
                 throw new IllegalArgumentException("Debe seleccionar un tipo de empaquetado");
             }
             destinatario.sumarPaquete();
-
-            boolean destinatarioNuevo = !listaDestinatarios.contains(destinatario);
-            try
-            {
-                if (destinatarioNuevo)
-                {
-                    dao.insertarDestinatario(destinatario);
-                }
-                else
-                {
-                    dao.actualizarDestinatario(destinatario);
-                }
-                dao.insertarPaquete(paquete);
-            }
-            catch (SQLException e)
-            {
-                destinatario.paqueteEntregado();
-                if (!destinatarioNuevo)
-                {
-                    try { dao.actualizarDestinatario(destinatario); } catch (SQLException ignorado) { }
-                }
-                lblMensajePaquete.setText("No se pudo guardar en la base de datos: " + e.getMessage());
-                return;
-            }
-
             listaPaquetes.add(paquete);
-            if(destinatarioNuevo)
+            if(!listaDestinatarios.contains(destinatario))
             {
                 listaDestinatarios.add(destinatario);
             }
@@ -231,20 +180,7 @@ public class HelloController {
             lblMensajeBodega.setText("El paquete solo se puede despachar si esta almacenado");
             return;
         }
-        String estadoAnterior = paquete.getEstado();
-        LocalDate salidaAnterior = paquete.getFechaSalida();
         paquete.salida();
-        try
-        {
-            dao.actualizarPaquete(paquete);
-        }
-        catch (SQLException e)
-        {
-            paquete.setEstado(estadoAnterior);
-            paquete.setFechaSalida(salidaAnterior);
-            lblMensajeBodega.setText("No se pudo guardar en la base de datos: " + e.getMessage());
-            return;
-        }
         lblMensajeBodega.setText("Paquete despachado correctamente");
         tablaPaquete.refresh();
     }
@@ -262,22 +198,8 @@ public class HelloController {
             lblMensajeBodega.setText("El paquete solo se puede entregar si esta en despacho");
             return;
         }
-        String estadoAnterior = paquete.getEstado();
-        int paquetesAnteriores = paquete.getDestinatario().getNumeroPaquetes();
         paquete.entregado();
         paquete.getDestinatario().paqueteEntregado();
-        try
-        {
-            dao.actualizarPaquete(paquete);
-            dao.actualizarDestinatario(paquete.getDestinatario());
-        }
-        catch (SQLException e)
-        {
-            paquete.setEstado(estadoAnterior);
-            paquete.getDestinatario().setNumeroPaquetes(paquetesAnteriores);
-            lblMensajeBodega.setText("No se pudo guardar en la base de datos: " + e.getMessage());
-            return;
-        }
         lblMensajeBodega.setText("Paquete entregado correctamente");
         tablaPaquete.refresh();
         tablaDestinatario.refresh();
@@ -296,20 +218,7 @@ public class HelloController {
             lblMensajeBodega.setText("El paquete debe haber sido despachado para reingresar");
             return;
         }
-        String estadoAnterior = paquete.getEstado();
-        LocalDate reingresoAnterior = paquete.getFechaReingreso();
         paquete.reIngreso();
-        try
-        {
-            dao.actualizarPaquete(paquete);
-        }
-        catch (SQLException e)
-        {
-            paquete.setEstado(estadoAnterior);
-            paquete.setFechaReingreso(reingresoAnterior);
-            lblMensajeBodega.setText("No se pudo guardar en la base de datos: " + e.getMessage());
-            return;
-        }
         lblMensajeBodega.setText("Paquete reingresado correctamente");
         tablaPaquete.refresh();
     }
