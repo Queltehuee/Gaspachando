@@ -16,9 +16,6 @@ public class DaoImpl implements IDao {
                 INSERT INTO destinatario (rut, nombre, ap_paterno, ap_materno, direccion, telefono)
                 VALUES (?, ?, ?, ?, ?, ?)
                 ON DUPLICATE KEY UPDATE
-                    nombre = VALUES(nombre),
-                    ap_paterno = VALUES(ap_paterno),
-                    ap_materno = VALUES(ap_materno),
                     direccion = VALUES(direccion),
                     telefono = VALUES(telefono)
                 """;
@@ -39,7 +36,7 @@ public class DaoImpl implements IDao {
         String sql = "SELECT 1 FROM paquete WHERE codigo = ?";
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, codigo);
+            ps.setString(1, codigo.trim().toUpperCase());
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
@@ -128,7 +125,7 @@ public class DaoImpl implements IDao {
         List<Destinatario> lista = new ArrayList<>();
         String sql = """
                 SELECT d.rut, d.nombre, d.ap_paterno, d.ap_materno, d.direccion, d.telefono,
-                       COUNT(p.codigo) AS numero_paquetes
+                       COUNT(CASE WHEN p.estado <> 'Entregado' THEN 1 END) AS numero_paquetes
                 FROM destinatario d
                 LEFT JOIN paquete p ON d.rut = p.rut_destinatario
                 GROUP BY d.rut, d.nombre, d.ap_paterno, d.ap_materno, d.direccion, d.telefono

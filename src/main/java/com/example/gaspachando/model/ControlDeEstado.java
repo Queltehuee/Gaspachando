@@ -1,29 +1,23 @@
 package com.example.gaspachando.model;
 
-public enum ControlDeEstado {
-    EN_BODEGA("En Bodega"),
-    DESPACHADO("Despachado"),
-    REINGRESADO("Reingresado"),
-    ENTREGADO("Entregado");
+public class ControlDeEstado {
 
-    private final String valor;
+    public static final String ALMACENADO = "Almacenado";
+    public static final String EN_DESPACHO = "En despacho";
+    public static final String ENTREGADO = "Entregado";
 
-    ControlDeEstado(String valor) {
-        this.valor = valor;
+    private ControlDeEstado() {
     }
 
-    public String getValor() {
-        return valor;
+    public static boolean puedeDespachar(String estadoActual) {
+        return ALMACENADO.equalsIgnoreCase(estadoActual);
     }
 
-    public static boolean puedeTransicionar(String estadoActual, ControlDeEstado destino) {
-        if (estadoActual == null || destino == null) {
-            return false;
-        }
-        return switch (destino) {
-            case DESPACHADO -> estadoActual.equals(EN_BODEGA.valor) || estadoActual.equals(REINGRESADO.valor);
-            case REINGRESADO, ENTREGADO -> estadoActual.equals(DESPACHADO.valor);
-            case EN_BODEGA -> false;
-        };
+    public static boolean puedeEntregar(String estadoActual) {
+        return EN_DESPACHO.equalsIgnoreCase(estadoActual);
+    }
+
+    public static boolean puedeReingresar(String estadoActual) {
+        return EN_DESPACHO.equalsIgnoreCase(estadoActual);
     }
 }

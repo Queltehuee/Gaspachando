@@ -1,10 +1,15 @@
 package com.example.gaspachando.controller;
+
+import com.example.gaspachando.dao.DaoImpl;
+import com.example.gaspachando.dao.IDao;
 import com.example.gaspachando.model.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class HelloController {
@@ -26,31 +31,33 @@ public class HelloController {
     @FXML private Label lblMensajeBodega;
 
     @FXML private TableView<Paquete> tablaPaquete;
-    @FXML private TableColumn<Paquete,String> colCodigo;
-    @FXML private TableColumn<Paquete,Double> colPeso;
-    @FXML private TableColumn<Paquete,String> colTamanoP;
-    @FXML private TableColumn<Paquete,String> colTipoE;
+    @FXML private TableColumn<Paquete, String> colCodigo;
+    @FXML private TableColumn<Paquete, Double> colPeso;
+    @FXML private TableColumn<Paquete, String> colTamanoP;
+    @FXML private TableColumn<Paquete, String> colTipoE;
     @FXML private TableColumn<Paquete, LocalDate> colFechaE;
     @FXML private TableColumn<Paquete, LocalDate> colFechaS;
     @FXML private TableColumn<Paquete, LocalDate> colFechaR;
-    @FXML private TableColumn<Paquete,Integer> colCostoT;
-    @FXML private TableColumn<Paquete,String> colEstado;
-    @FXML private TableColumn<Paquete,String> colUbicacion;
+    @FXML private TableColumn<Paquete, Integer> colCostoT;
+    @FXML private TableColumn<Paquete, String> colEstado;
+    @FXML private TableColumn<Paquete, String> colUbicacion;
 
     @FXML private TableView<Destinatario> tablaDestinatario;
-    @FXML private TableColumn<Destinatario,String> colRut;
-    @FXML private TableColumn<Destinatario,String> colNombreCom;
-    @FXML private TableColumn<Destinatario,String> colDireccion;
-    @FXML private TableColumn<Destinatario,String> colTelefono;
-    @FXML private TableColumn<Destinatario,Integer> colNumeroP;
-    @FXML private ObservableList<Paquete> listaPaquetes = FXCollections.observableArrayList();
-    @FXML private ObservableList<Destinatario> listaDestinatarios = FXCollections.observableArrayList();
+    @FXML private TableColumn<Destinatario, String> colRut;
+    @FXML private TableColumn<Destinatario, String> colNombreCom;
+    @FXML private TableColumn<Destinatario, String> colDireccion;
+    @FXML private TableColumn<Destinatario, String> colTelefono;
+    @FXML private TableColumn<Destinatario, Integer> colNumeroP;
 
+    private final ObservableList<Paquete> listaPaquetes = FXCollections.observableArrayList();
+    private final ObservableList<Destinatario> listaDestinatarios = FXCollections.observableArrayList();
+    private final IDao dao = new DaoImpl();
 
     @FXML
     private void initialize() {
         cbPaquete.setItems(FXCollections.observableArrayList("Grande", "Mediano", "Chico"));
         cbEmpaquetado.setItems(FXCollections.observableArrayList("Estandar", "Fragil", "Quimico"));
+
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
         colTamanoP.setCellValueFactory(new PropertyValueFactory<>("tamanoPaquete"));
@@ -70,6 +77,17 @@ public class HelloController {
 
         tablaPaquete.setItems(listaPaquetes);
         tablaDestinatario.setItems(listaDestinatarios);
+
+        cargarDatosDesdeBD();
+    }
+
+    private void cargarDatosDesdeBD() {
+        try {
+            listaPaquetes.setAll(dao.listarPaquetes());
+            listaDestinatarios.setAll(dao.listarDestinatarios());
+        } catch (SQLException e) {
+            lblMensajePaquete.setText("Error al conectar con MySQL (XAMPP): " + e.getMessage());
+        }
     }
 
     @FXML
@@ -78,148 +96,152 @@ public class HelloController {
             String codigo = txtCodigo.getText();
             double peso = Double.parseDouble(txtPeso.getText());
             int cantidadElementos = Integer.parseInt(cantElementos.getText());
-            String ubicacion =  txtUbicacion.getText();
+            String ubicacion = txtUbicacion.getText();
             LocalDate fechaIngreso = dateFecha.getValue();
             String tamano = cbPaquete.getValue();
             String empaquetado = cbEmpaquetado.getValue();
-            String nombre =  txtNombre.getText();
+            String nombre = txtNombre.getText();
             String apellidoPaterno = txtApPaterno.getText();
             String apellidoMaterno = txtApMaterno.getText();
-            String rut =  txtRut.getText();
-            String direccion =  txtDireccion.getText();
-            String telefono =  txtTelefono.getText();
+            String rut = txtRut.getText();
+            String direccion = txtDireccion.getText();
+            String telefono = txtTelefono.getText();
+
+            if (codigo == null || codigo.isBlank()) {
+                throw new IllegalArgumentException("Debe ingresar el código del paquete");
+            }
+            if (dao.existeCodigoPaquete(codigo)) {
+                throw new IllegalArgumentException("El código ingresado ya existe en la base de datos");
+            }
 
             Destinatario destinatario = null;
-            for (Destinatario d : listaDestinatarios)
-            {
-                if (d.getRut().equalsIgnoreCase(rut))
-                {
-                    if (!d.getNombre().equalsIgnoreCase(nombre)
-                            || !d.getApPaterno().equalsIgnoreCase(apellidoPaterno)
-                            || !d.getApMaterno().equalsIgnoreCase(apellidoMaterno))
-                    {
-                        throw new IllegalArgumentException("El rut ya está registrado con otro nombre o apellidos");
+            for (Destinatario d : listaDestinatarios) {
+                if (d.getRut().equalsIgnoreCase(rut != null ? rut.trim() : "")) {
+                    if (!d.getNombre().equalsIgnoreCase(nombre != null ? nombre.trim() : "")
+                            || !d.getApPaterno().equalsIgnoreCase(apellidoPaterno != null ? apellidoPaterno.trim() : "")
+                            || !d.getApMaterno().equalsIgnoreCase(apellidoMaterno != null ? apellidoMaterno.trim() : "")) {
+                        throw new IllegalArgumentException("El RUT ya está registrado con otro nombre o apellidos");
                     }
                     destinatario = d;
-                }
-            }
-            if (destinatario == null)
-            {
-                destinatario = new Destinatario(nombre, apellidoPaterno, apellidoMaterno, rut, direccion, telefono, 0);
-            }
-
-            for(Paquete p : listaPaquetes)
-            {
-                if(p.getCodigo().equalsIgnoreCase(codigo))
-                {
-                    throw new IllegalArgumentException("El codigo ingresado ya existe");
+                    break;
                 }
             }
 
+            if (destinatario == null) {
+                destinatario = new Destinatario(rut, nombre, apellidoPaterno, apellidoMaterno, direccion, telefono, 0);
+            } else {
+                destinatario.setDireccion(direccion);
+                destinatario.setTelefono(telefono);
+            }
 
             Paquete paquete;
-            if ("Estandar".equals(empaquetado))
-            {
+            if ("Estandar".equals(empaquetado)) {
                 paquete = new PaqueteEstandar(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
-            }
-            else if ("Fragil".equals(empaquetado))
-            {
+            } else if ("Fragil".equals(empaquetado)) {
                 paquete = new PaqueteFragil(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
-            }
-            else if ("Quimico".equals(empaquetado))
-            {
+            } else if ("Quimico".equals(empaquetado)) {
                 paquete = new PaqueteQuimico(codigo, peso, cantidadElementos, tamano, fechaIngreso, null, null, ubicacion, destinatario);
-            }
-            else
-            {
+            } else {
                 throw new IllegalArgumentException("Debe seleccionar un tipo de empaquetado");
             }
+
             destinatario.sumarPaquete();
-            listaPaquetes.add(paquete);
-            if(!listaDestinatarios.contains(destinatario))
-            {
-                listaDestinatarios.add(destinatario);
-            }
 
-            tablaDestinatario.refresh();
-            lblMensajePaquete.setText("Paquete ingresado correctamente");
+            // Guardar en MySQL
+            dao.guardarDestinatarioSiNoExiste(destinatario);
+            dao.guardarPaquete(paquete);
 
-            txtCodigo.setText("");
-            txtPeso.setText("");
-            cantElementos.setText("");
-            txtUbicacion.setText("");
-            txtNombre.setText("");
-            txtApPaterno.setText("");
-            txtApMaterno.setText("");
-            txtRut.setText("");
-            txtDireccion.setText("");
-            txtTelefono.setText("");
-            cbPaquete.setValue(null);
-            cbEmpaquetado.setValue(null);
-            dateFecha.setValue(null);
+            // Refrescar tablas desde BD
+            cargarDatosDesdeBD();
+            lblMensajePaquete.setText("Paquete ingresado y guardado en BD correctamente");
 
-        }
-        catch (NumberFormatException e) {
-            lblMensajePaquete.setText("El peso y la cantidad de elementos deben ser números");
-        }
-        catch (IllegalArgumentException e) {
+            limpiarFormulario();
+
+        } catch (NumberFormatException e) {
+            lblMensajePaquete.setText("El peso y la cantidad de elementos deben ser números válidos");
+        } catch (IllegalArgumentException e) {
             lblMensajePaquete.setText(e.getMessage());
+        } catch (SQLException e) {
+            lblMensajePaquete.setText("Error SQL al guardar: " + e.getMessage());
         }
+    }
+
+    private void limpiarFormulario() {
+        txtCodigo.clear();
+        txtPeso.clear();
+        cantElementos.clear();
+        txtUbicacion.clear();
+        txtNombre.clear();
+        txtApPaterno.clear();
+        txtApMaterno.clear();
+        txtRut.clear();
+        txtDireccion.clear();
+        txtTelefono.clear();
+        cbPaquete.setValue(null);
+        cbEmpaquetado.setValue(null);
+        dateFecha.setValue(null);
     }
 
     @FXML
     private void onDespacho() {
-        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
-        if(paquete == null)
-        {
+        Paquete paquete = tablaPaquete.getSelectionModel().getSelectedItem();
+        if (paquete == null) {
             lblMensajeBodega.setText("Debe seleccionar un paquete para despachar");
             return;
         }
-        if(!paquete.enBodega())
-        {
-            lblMensajeBodega.setText("El paquete solo se puede despachar si esta almacenado");
+        if (!ControlDeEstado.puedeDespachar(paquete.getEstado())) {
+            lblMensajeBodega.setText("El paquete solo se puede despachar si está Almacenado");
             return;
         }
-        paquete.salida();
-        lblMensajeBodega.setText("Paquete despachado correctamente");
-        tablaPaquete.refresh();
+        try {
+            paquete.salida();
+            dao.actualizarEstado(paquete.getCodigo(), paquete.getEstado(), paquete.getFechaSalida(), paquete.getFechaReingreso());
+            lblMensajeBodega.setText("Paquete despachado correctamente");
+            cargarDatosDesdeBD();
+        } catch (SQLException e) {
+            lblMensajeBodega.setText("Error SQL al despachar: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onEntregado() {
-        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
-        if(paquete == null)
-        {
+        Paquete paquete = tablaPaquete.getSelectionModel().getSelectedItem();
+        if (paquete == null) {
             lblMensajeBodega.setText("Debe seleccionar un paquete para ser entregado");
             return;
         }
-        if(!paquete.getEstado().equalsIgnoreCase("En despacho"))
-        {
-            lblMensajeBodega.setText("El paquete solo se puede entregar si esta en despacho");
+        if (!ControlDeEstado.puedeEntregar(paquete.getEstado())) {
+            lblMensajeBodega.setText("El paquete solo se puede entregar si está En despacho");
             return;
         }
-        paquete.entregado();
-        paquete.getDestinatario().paqueteEntregado();
-        lblMensajeBodega.setText("Paquete entregado correctamente");
-        tablaPaquete.refresh();
-        tablaDestinatario.refresh();
+        try {
+            paquete.entregado();
+            dao.actualizarEstado(paquete.getCodigo(), paquete.getEstado(), paquete.getFechaSalida(), paquete.getFechaReingreso());
+            lblMensajeBodega.setText("Paquete entregado correctamente");
+            cargarDatosDesdeBD();
+        } catch (SQLException e) {
+            lblMensajeBodega.setText("Error SQL al entregar: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onReingreso() {
-        Paquete paquete =  tablaPaquete.getSelectionModel().getSelectedItem();
-        if(paquete == null)
-        {
+        Paquete paquete = tablaPaquete.getSelectionModel().getSelectedItem();
+        if (paquete == null) {
             lblMensajeBodega.setText("Debe seleccionar un paquete para reingresar");
             return;
         }
-        if(!paquete.getEstado().equalsIgnoreCase("En despacho"))
-        {
+        if (!ControlDeEstado.puedeReingresar(paquete.getEstado())) {
             lblMensajeBodega.setText("El paquete debe haber sido despachado para reingresar");
             return;
         }
-        paquete.reIngreso();
-        lblMensajeBodega.setText("Paquete reingresado correctamente");
-        tablaPaquete.refresh();
+        try {
+            paquete.reIngreso();
+            dao.actualizarEstado(paquete.getCodigo(), paquete.getEstado(), paquete.getFechaSalida(), paquete.getFechaReingreso());
+            lblMensajeBodega.setText("Paquete reingresado correctamente");
+            cargarDatosDesdeBD();
+        } catch (SQLException e) {
+            lblMensajeBodega.setText("Error SQL al reingresar: " + e.getMessage());
+        }
     }
 }

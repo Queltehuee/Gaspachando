@@ -1,10 +1,10 @@
 package com.example.gaspachando.model;
 
 public class Destinatario {
+    private String rut;
     private String nombre;
     private String apPaterno;
     private String apMaterno;
-    private String rut;
     private String direccion;
     private String telefono;
     private int numeroPaquetes;
@@ -12,14 +12,18 @@ public class Destinatario {
     public Destinatario() {
     }
 
-    public Destinatario(String nombre, String apPaterno, String apMaterno, String rut, String direccion, String telefono, int numeroPaquetes) {
+    public Destinatario(String rut, String nombre, String apPaterno, String apMaterno, String direccion, String telefono, int numeroPaquetes) {
+        setRut(rut);
         setNombre(nombre);
         setApPaterno(apPaterno);
         setApMaterno(apMaterno);
-        setRut(rut);
         setDireccion(direccion);
         setTelefono(telefono);
         this.numeroPaquetes = numeroPaquetes;
+    }
+
+    public Destinatario(String rut, String nombre, String apPaterno, String apMaterno, String direccion, String telefono) {
+        this(rut, nombre, apPaterno, apMaterno, direccion, telefono, 0);
     }
 
     public String getNombre() {
@@ -27,10 +31,10 @@ public class Destinatario {
     }
 
     public void setNombre(String nombre) {
-        if(nombre == null || nombre.isBlank()){
+        if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
     }
 
     public String getApPaterno() {
@@ -38,10 +42,10 @@ public class Destinatario {
     }
 
     public void setApPaterno(String apPaterno) {
-        if(apPaterno == null || apPaterno.isBlank()){
-            throw new IllegalArgumentException("El Apellido no puede estar vacio");
+        if (apPaterno == null || apPaterno.isBlank()) {
+            throw new IllegalArgumentException("El Apellido Paterno no puede estar vacio");
         }
-        this.apPaterno = apPaterno;
+        this.apPaterno = apPaterno.trim();
     }
 
     public String getApMaterno() {
@@ -49,10 +53,10 @@ public class Destinatario {
     }
 
     public void setApMaterno(String apMaterno) {
-        if(apMaterno == null || apMaterno.isBlank()){
-            throw new IllegalArgumentException("El Apellido no puede estar vacio");
+        if (apMaterno == null || apMaterno.isBlank()) {
+            throw new IllegalArgumentException("El Apellido Materno no puede estar vacio");
         }
-        this.apMaterno = apMaterno;
+        this.apMaterno = apMaterno.trim();
     }
 
     public String getRut() {
@@ -60,10 +64,10 @@ public class Destinatario {
     }
 
     public void setRut(String rut) {
-        if (rut == null || !rut.matches("[0-9]{7,8}-[0-9Kk]")) {
-            throw new IllegalArgumentException("El rut no debe estar vacio");
+        if (rut == null || !rut.trim().matches("[0-9]{7,8}-[0-9Kk]")) {
+            throw new IllegalArgumentException("RUT inválido (formato esperado: 12345678-9)");
         }
-        this.rut = rut.toUpperCase();
+        this.rut = rut.trim().toUpperCase();
     }
 
     public String getDireccion() {
@@ -71,10 +75,10 @@ public class Destinatario {
     }
 
     public void setDireccion(String direccion) {
-        if(direccion == null || direccion.isBlank()){
+        if (direccion == null || direccion.isBlank()) {
             throw new IllegalArgumentException("La direccion no puede estar vacia");
         }
-        this.direccion = direccion;
+        this.direccion = direccion.trim();
     }
 
     public String getTelefono() {
@@ -82,10 +86,10 @@ public class Destinatario {
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.matches("[0-9]{9}")) {
-            throw new IllegalArgumentException("El numero telefono debe tener 9 numeros y no puede estar vacio");
+        if (telefono == null || !telefono.trim().matches("[0-9]{9}")) {
+            throw new IllegalArgumentException("El telefono debe tener 9 digitos numéricos sin espacios");
         }
-        this.telefono = telefono.toUpperCase();
+        this.telefono = telefono.trim();
     }
 
     public int getNumeroPaquetes() {
@@ -96,29 +100,20 @@ public class Destinatario {
         this.numeroPaquetes = numeroPaquetes;
     }
 
-    public String getNombreCompleto(){
+    public String getNombreCompleto() {
         return nombre + " " + apPaterno + " " + apMaterno;
     }
 
-    public void sumarPaquete()
-    {
-        if(numeroPaquetes >= 6)
-        {
-            throw new IllegalArgumentException("El destinatario ya tiene 6 paquetes en bodega");
+    public void sumarPaquete() {
+        if (numeroPaquetes >= 6) {
+            throw new IllegalArgumentException("El destinatario ya tiene el máximo de 6 paquetes en bodega");
         }
         numeroPaquetes++;
     }
 
-    public void paqueteEntregado()
-    {
-        if(numeroPaquetes > 0)
-        {
+    public void paqueteEntregado() {
+        if (numeroPaquetes > 0) {
             numeroPaquetes--;
         }
     }
-
-    public Destinatario(String rut, String nombre, String apPaterno, String apMaterno, String direccion, String telefono) {
-        this(rut, nombre, apPaterno, apMaterno, direccion, telefono, 0);
-    }
-
 }
